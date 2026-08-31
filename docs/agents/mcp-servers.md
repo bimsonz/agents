@@ -78,7 +78,7 @@ createMcpHandler(() => createServer(), {
 });
 ```
 
-All upstream SDK v2 handler options pass through. Use `createLegacyMcpHandler` for WorkerTransport, storage, session, and event-store options.
+All upstream SDK v2 handler options pass through except `bus`, which is not exposed: the handler owns its own event bus and passing one throws. Use the handler's `notify` methods to publish change events. Use `createLegacyMcpHandler` for WorkerTransport, storage, session, and event-store options.
 
 The handler validates every present `Origin` header before serving the request. It rejects malformed, opaque, and non-HTTP origins. Requests without `Origin` remain valid for non-browser MCP clients.
 
